@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: V12 Demo API
+  version: 0.1.0
+  description: |
+    Starter spec checked in before linking to Postman v12.
+    After you sync this repo to a Postman workspace, edit this spec
+    in Postman and push to see the change land here in GitHub.
+servers:
+  - url: https://api.v12-demo.example
+paths:
+  /ping:
+    get:
+      summary: Health check
+      operationId: ping
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+  /widgets:
+    get:
+      summary: List widgets
+      operationId: listWidgets
+      responses:
+        '200':
+          description: A list of widgets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Widget'
+    post:
+      summary: Create a widget
+      operationId: createWidget
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WidgetInput'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Widget'
+components:
+  schemas:
+    Widget:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        createdAt: { type: string, format: date-time }
+    WidgetInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1 }

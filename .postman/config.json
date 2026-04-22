@@ -1,0 +1,7 @@
+{
+  "workspaceName": "V12 Demo Workspace 1",
+  "domain": "v12-demo",
+  "collections": "postman/collections",
+  "environments": "postman/environments",
+  "apis": "postman/apis"
+}
